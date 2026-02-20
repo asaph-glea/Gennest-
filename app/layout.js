@@ -8,11 +8,15 @@ const poppins = Poppins({
     weight: ['400', '500', '600', '700'],
 });
 
+import { ClerkProvider } from '@clerk/nextjs';
+
 export default function RootLayout({ children }) {
     return (
-        <html lang='en'>
-            <LenisScroll />
-            <body>{children}</body>
-        </html>
+        <ClerkProvider>
+            <html lang='en'>
+                <LenisScroll />
+                <body>{children}</body>
+            </html>
+        </ClerkProvider>
     );
 }

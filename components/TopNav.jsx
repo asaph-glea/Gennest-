@@ -1,4 +1,5 @@
 import { ChevronDownIcon, BellIcon } from "lucide-react";
+import { UserButton } from "@clerk/nextjs";
 
 export default function TopNav() {
     return (
@@ -23,9 +24,9 @@ export default function TopNav() {
                     <BellIcon className="size-5" />
                 </button>
 
-                <button className="size-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 border border-white/20 ml-2 overflow-hidden">
-                    <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Profile" className="w-full h-full object-cover" />
-                </button>
+                <div className="ml-2 flex items-center justify-center">
+                    <UserButton />
+                </div>
             </div>
         </header>
     );

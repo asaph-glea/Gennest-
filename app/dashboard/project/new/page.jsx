@@ -17,6 +17,9 @@ export default function NewProjectPage() {
     const [currentStep, setCurrentStep] = useState(1);
     const [isGenerating, setIsGenerating] = useState(false);
     const [imageGenerated, setImageGenerated] = useState(false);
+    const [productImage, setProductImage] = useState(null);
+    const [environmentImage, setEnvironmentImage] = useState(null);
+    const [aspectRatio, setAspectRatio] = useState(1);
 
     const nextStep = () => setCurrentStep(prev => Math.min(prev + 1, steps.length));
     const prevStep = () => setCurrentStep(prev => Math.max(prev - 1, 1));
@@ -47,8 +50,8 @@ export default function NewProjectPage() {
                 {steps.map((step) => (
                     <div key={step.id} className="flex flex-col items-center gap-2">
                         <div className={`size-10 rounded-full flex items-center justify-center font-bold text-sm transition-colors duration-300 ${currentStep > step.id ? 'bg-gradient-to-br from-purple-500 to-pink-500 text-white' :
-                                currentStep === step.id ? 'bg-white text-black ring-4 ring-white/20' :
-                                    'bg-black border-2 border-white/20 text-gray-400'
+                            currentStep === step.id ? 'bg-white text-black ring-4 ring-white/20' :
+                                'bg-black border-2 border-white/20 text-gray-400'
                             }`}>
                             {currentStep > step.id ? <CheckIcon className="size-5" /> : step.id}
                         </div>
@@ -95,19 +98,41 @@ export default function NewProjectPage() {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-3">
                                     <label className="block text-sm font-medium text-gray-300">Product Image <span className="text-pink-500">*</span></label>
-                                    <div className="h-48 border-2 border-dashed border-white/20 rounded-xl flex flex-col items-center justify-center bg-white/5 hover:bg-white/10 transition cursor-pointer">
-                                        <UploadCloudIcon className="size-8 text-gray-400 mb-2" />
-                                        <p className="text-sm font-medium text-white">Click to upload product</p>
-                                        <p className="text-xs text-gray-500 mt-1">PNG, JPG up to 10MB</p>
-                                    </div>
+                                    <label className="h-48 border-2 border-dashed border-white/20 rounded-xl flex flex-col items-center justify-center bg-white/5 hover:bg-white/10 transition cursor-pointer relative overflow-hidden p-4 text-center">
+                                        <input type="file" className="hidden" accept="image/png, image/jpeg" onChange={(e) => { if (e.target.files?.[0]) setProductImage(e.target.files[0]) }} />
+                                        {productImage ? (
+                                            <>
+                                                <ImageIcon className="size-8 text-pink-400 mb-2" />
+                                                <p className="text-sm font-medium text-white line-clamp-1">{productImage.name}</p>
+                                                <p className="text-xs text-gray-500 mt-1">Click to change</p>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <UploadCloudIcon className="size-8 text-gray-400 mb-2" />
+                                                <p className="text-sm font-medium text-white">Click to upload product</p>
+                                                <p className="text-xs text-gray-500 mt-1">PNG, JPG up to 10MB</p>
+                                            </>
+                                        )}
+                                    </label>
                                 </div>
                                 <div className="space-y-3">
                                     <label className="block text-sm font-medium text-gray-300">Model or Environment <span className="text-pink-500">*</span></label>
-                                    <div className="h-48 border-2 border-dashed border-white/20 rounded-xl flex flex-col items-center justify-center bg-white/5 hover:bg-white/10 transition cursor-pointer">
-                                        <UploadCloudIcon className="size-8 text-gray-400 mb-2" />
-                                        <p className="text-sm font-medium text-white">Click to upload model</p>
-                                        <p className="text-xs text-gray-500 mt-1">PNG, JPG up to 10MB</p>
-                                    </div>
+                                    <label className="h-48 border-2 border-dashed border-white/20 rounded-xl flex flex-col items-center justify-center bg-white/5 hover:bg-white/10 transition cursor-pointer relative overflow-hidden p-4 text-center">
+                                        <input type="file" className="hidden" accept="image/png, image/jpeg" onChange={(e) => { if (e.target.files?.[0]) setEnvironmentImage(e.target.files[0]) }} />
+                                        {environmentImage ? (
+                                            <>
+                                                <ImageIcon className="size-8 text-pink-400 mb-2" />
+                                                <p className="text-sm font-medium text-white line-clamp-1">{environmentImage.name}</p>
+                                                <p className="text-xs text-gray-500 mt-1">Click to change</p>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <UploadCloudIcon className="size-8 text-gray-400 mb-2" />
+                                                <p className="text-sm font-medium text-white">Click to upload model</p>
+                                                <p className="text-xs text-gray-500 mt-1">PNG, JPG up to 10MB</p>
+                                            </>
+                                        )}
+                                    </label>
                                 </div>
                             </div>
                             <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 flex gap-3">
@@ -130,7 +155,7 @@ export default function NewProjectPage() {
                                         { name: '9:16 Vertical', desc: 'TikTok, Reels, Shorts' },
                                         { name: '16:9 Landscape', desc: 'YouTube, Web' }
                                     ].map((ratio, i) => (
-                                        <div key={i} className={`p-4 rounded-xl border cursor-pointer transition ${i === 1 ? 'border-pink-500 bg-pink-500/10' : 'border-white/10 bg-white/5 hover:bg-white/10'}`}>
+                                        <div key={i} onClick={() => setAspectRatio(i)} className={`p-4 rounded-xl border cursor-pointer transition ${aspectRatio === i ? 'border-pink-500 bg-pink-500/10' : 'border-white/10 bg-white/5 hover:bg-white/10'}`}>
                                             <div className={`mx-auto border-2 border-current rounded-md mb-3 ${i === 0 ? 'size-12' : i === 1 ? 'w-8 h-12' : 'w-12 h-8'}`}></div>
                                             <p className="text-center font-medium text-sm text-white">{ratio.name}</p>
                                             <p className="text-center text-xs text-gray-500 mt-1">{ratio.desc}</p>
