@@ -47,6 +47,7 @@ export type ProjectMinAggregateOutputType = {
   generatedVideo: string | null
   isGenerating: boolean | null
   isPublished: boolean | null
+  isPublic: boolean | null
   error: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -65,6 +66,7 @@ export type ProjectMaxAggregateOutputType = {
   generatedVideo: string | null
   isGenerating: boolean | null
   isPublished: boolean | null
+  isPublic: boolean | null
   error: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -84,6 +86,7 @@ export type ProjectCountAggregateOutputType = {
   generatedVideo: number
   isGenerating: number
   isPublished: number
+  isPublic: number
   error: number
   createdAt: number
   updatedAt: number
@@ -112,6 +115,7 @@ export type ProjectMinAggregateInputType = {
   generatedVideo?: true
   isGenerating?: true
   isPublished?: true
+  isPublic?: true
   error?: true
   createdAt?: true
   updatedAt?: true
@@ -130,6 +134,7 @@ export type ProjectMaxAggregateInputType = {
   generatedVideo?: true
   isGenerating?: true
   isPublished?: true
+  isPublic?: true
   error?: true
   createdAt?: true
   updatedAt?: true
@@ -149,6 +154,7 @@ export type ProjectCountAggregateInputType = {
   generatedVideo?: true
   isGenerating?: true
   isPublished?: true
+  isPublic?: true
   error?: true
   createdAt?: true
   updatedAt?: true
@@ -255,6 +261,7 @@ export type ProjectGroupByOutputType = {
   generatedVideo: string
   isGenerating: boolean
   isPublished: boolean
+  isPublic: boolean
   error: string
   createdAt: Date
   updatedAt: Date
@@ -297,6 +304,7 @@ export type ProjectWhereInput = {
   generatedVideo?: Prisma.StringFilter<"Project"> | string
   isGenerating?: Prisma.BoolFilter<"Project"> | boolean
   isPublished?: Prisma.BoolFilter<"Project"> | boolean
+  isPublic?: Prisma.BoolFilter<"Project"> | boolean
   error?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
@@ -317,6 +325,7 @@ export type ProjectOrderByWithRelationInput = {
   generatedVideo?: Prisma.SortOrder
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -340,6 +349,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   generatedVideo?: Prisma.StringFilter<"Project"> | string
   isGenerating?: Prisma.BoolFilter<"Project"> | boolean
   isPublished?: Prisma.BoolFilter<"Project"> | boolean
+  isPublic?: Prisma.BoolFilter<"Project"> | boolean
   error?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
@@ -360,6 +370,7 @@ export type ProjectOrderByWithAggregationInput = {
   generatedVideo?: Prisma.SortOrder
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -387,6 +398,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   generatedVideo?: Prisma.StringWithAggregatesFilter<"Project"> | string
   isGenerating?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
   isPublished?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
+  isPublic?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
   error?: Prisma.StringWithAggregatesFilter<"Project"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
@@ -405,6 +417,7 @@ export type ProjectCreateInput = {
   generatedVideo?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isPublic?: boolean
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -425,6 +438,7 @@ export type ProjectUncheckedCreateInput = {
   generatedVideo?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isPublic?: boolean
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -443,6 +457,7 @@ export type ProjectUpdateInput = {
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -463,6 +478,7 @@ export type ProjectUncheckedUpdateInput = {
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -482,6 +498,7 @@ export type ProjectCreateManyInput = {
   generatedVideo?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isPublic?: boolean
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -500,6 +517,7 @@ export type ProjectUpdateManyMutationInput = {
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -519,6 +537,7 @@ export type ProjectUncheckedUpdateManyInput = {
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -556,6 +575,7 @@ export type ProjectCountOrderByAggregateInput = {
   generatedVideo?: Prisma.SortOrder
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -578,6 +598,7 @@ export type ProjectMaxOrderByAggregateInput = {
   generatedVideo?: Prisma.SortOrder
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -596,6 +617,7 @@ export type ProjectMinOrderByAggregateInput = {
   generatedVideo?: Prisma.SortOrder
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -673,6 +695,7 @@ export type ProjectCreateWithoutUserInput = {
   generatedVideo?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isPublic?: boolean
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -691,6 +714,7 @@ export type ProjectUncheckedCreateWithoutUserInput = {
   generatedVideo?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isPublic?: boolean
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -739,6 +763,7 @@ export type ProjectScalarWhereInput = {
   generatedVideo?: Prisma.StringFilter<"Project"> | string
   isGenerating?: Prisma.BoolFilter<"Project"> | boolean
   isPublished?: Prisma.BoolFilter<"Project"> | boolean
+  isPublic?: Prisma.BoolFilter<"Project"> | boolean
   error?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
@@ -757,6 +782,7 @@ export type ProjectCreateManyUserInput = {
   generatedVideo?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isPublic?: boolean
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -775,6 +801,7 @@ export type ProjectUpdateWithoutUserInput = {
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -793,6 +820,7 @@ export type ProjectUncheckedUpdateWithoutUserInput = {
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -811,6 +839,7 @@ export type ProjectUncheckedUpdateManyWithoutUserInput = {
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -832,6 +861,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   generatedVideo?: boolean
   isGenerating?: boolean
   isPublished?: boolean
+  isPublic?: boolean
   error?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -852,6 +882,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   generatedVideo?: boolean
   isGenerating?: boolean
   isPublished?: boolean
+  isPublic?: boolean
   error?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -872,6 +903,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   generatedVideo?: boolean
   isGenerating?: boolean
   isPublished?: boolean
+  isPublic?: boolean
   error?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -892,12 +924,13 @@ export type ProjectSelectScalar = {
   generatedVideo?: boolean
   isGenerating?: boolean
   isPublished?: boolean
+  isPublic?: boolean
   error?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "userId" | "productName" | "productDescription" | "userPrompt" | "aspectRatio" | "targetLength" | "uploadedImages" | "generatedImage" | "generatedVideo" | "isGenerating" | "isPublished" | "error" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "userId" | "productName" | "productDescription" | "userPrompt" | "aspectRatio" | "targetLength" | "uploadedImages" | "generatedImage" | "generatedVideo" | "isGenerating" | "isPublished" | "isPublic" | "error" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -927,6 +960,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     generatedVideo: string
     isGenerating: boolean
     isPublished: boolean
+    isPublic: boolean
     error: string
     createdAt: Date
     updatedAt: Date
@@ -1367,6 +1401,7 @@ export interface ProjectFieldRefs {
   readonly generatedVideo: Prisma.FieldRef<"Project", 'String'>
   readonly isGenerating: Prisma.FieldRef<"Project", 'Boolean'>
   readonly isPublished: Prisma.FieldRef<"Project", 'Boolean'>
+  readonly isPublic: Prisma.FieldRef<"Project", 'Boolean'>
   readonly error: Prisma.FieldRef<"Project", 'String'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Project", 'DateTime'>

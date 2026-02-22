@@ -1,0 +1,82 @@
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @clerk/clerk-react@5.61.0
+npm warn Found: react@19.2.1
+npm warn node_modules/react
+npm warn   peer react@"^18.0.0 || ^19.0.0" from @prisma/studio-core@0.13.1
+npm warn   node_modules/@prisma/studio-core
+npm warn     @prisma/studio-core@"0.13.1" from prisma@7.4.1
+npm warn     node_modules/prisma
+npm warn   9 more (framer-motion, lenis, lucide-react, next, react-dom, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0" from @clerk/clerk-react@5.61.0
+npm warn node_modules/@clerk/clerk-react
+npm warn   @clerk/clerk-react@"^5.61.0" from @clerk/nextjs@6.38.0
+npm warn   node_modules/@clerk/nextjs
+npm warn
+npm warn Conflicting peer dependency: react@19.2.4
+npm warn node_modules/react
+npm warn   peer react@"^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0" from @clerk/clerk-react@5.61.0
+npm warn   node_modules/@clerk/clerk-react
+npm warn     @clerk/clerk-react@"^5.61.0" from @clerk/nextjs@6.38.0
+npm warn     node_modules/@clerk/nextjs
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: @clerk/clerk-react@5.61.0
+npm warn Found: react-dom@19.2.1
+npm warn node_modules/react-dom
+npm warn   peer react-dom@"^18.0.0 || ^19.0.0" from @prisma/studio-core@0.13.1
+npm warn   node_modules/@prisma/studio-core
+npm warn     @prisma/studio-core@"0.13.1" from prisma@7.4.1
+npm warn     node_modules/prisma
+npm warn   3 more (framer-motion, next, the root project)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react-dom@"^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0" from @clerk/clerk-react@5.61.0
+npm warn node_modules/@clerk/clerk-react
+npm warn   @clerk/clerk-react@"^5.61.0" from @clerk/nextjs@6.38.0
+npm warn   node_modules/@clerk/nextjs
+npm warn
+npm warn Conflicting peer dependency: react-dom@19.2.4
+npm warn node_modules/react-dom
+npm warn   peer react-dom@"^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0" from @clerk/clerk-react@5.61.0
+npm warn   node_modules/@clerk/clerk-react
+npm warn     @clerk/clerk-react@"^5.61.0" from @clerk/nextjs@6.38.0
+npm warn     node_modules/@clerk/nextjs
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: @clerk/nextjs@6.38.0
+npm error Found: react@19.2.1
+npm error node_modules/react
+npm error   peer react@"^18.0.0 || ^19.0.0" from @prisma/studio-core@0.13.1
+npm error   node_modules/@prisma/studio-core
+npm error     @prisma/studio-core@"0.13.1" from prisma@7.4.1
+npm error     node_modules/prisma
+npm error       peerOptional prisma@"*" from @prisma/client@7.4.1
+npm error       node_modules/@prisma/client
+npm error         @prisma/client@"^7.4.1" from the root project
+npm error       1 more (the root project)
+npm error   peerOptional react@"^18.0.0 || ^19.0.0" from framer-motion@12.23.25
+npm error   node_modules/framer-motion
+npm error     framer-motion@"^12.23.25" from the root project
+npm error   8 more (lenis, lucide-react, next, react-dom, styled-jsx, swr, ...)
+npm error
+npm error Could not resolve dependency:
+npm error peer react@"^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0" from @clerk/nextjs@6.38.0
+npm error node_modules/@clerk/nextjs
+npm error   @clerk/nextjs@"^6.38.0" from the root project
+npm error
+npm error Conflicting peer dependency: react@19.2.4
+npm error node_modules/react
+npm error   peer react@"^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0" from @clerk/nextjs@6.38.0
+npm error   node_modules/@clerk/nextjs
+npm error     @clerk/nextjs@"^6.38.0" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry
+npm error this command with --force or --legacy-peer-deps
+npm error to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error C:\Users\ADMIN\AppData\Local\npm-cache\_logs\2026-02-22T10_56_58_120Z-eresolve-report.txt
+npm error A complete log of this run can be found in: C:\Users\ADMIN\AppData\Local\npm-cache\_logs\2026-02-22T10_56_58_120Z-debug-0.log

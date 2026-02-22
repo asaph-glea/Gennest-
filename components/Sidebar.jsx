@@ -1,14 +1,19 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LayoutDashboardIcon, FolderIcon, ImageIcon, CheckCircleIcon, CreditCardIcon, SettingsIcon } from "lucide-react";
 
 export default function Sidebar() {
+    const pathname = usePathname();
+
     const navItems = [
         { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboardIcon },
-        { name: 'Projects', href: '#', icon: FolderIcon },
-        { name: 'Assets', href: '#', icon: ImageIcon },
-        { name: 'Brand Kit', href: '#', icon: CheckCircleIcon },
-        { name: 'Billing & Credits', href: '#', icon: CreditCardIcon },
-        { name: 'Settings', href: '#', icon: SettingsIcon },
+        { name: 'Projects', href: '/dashboard/projects', icon: FolderIcon },
+        { name: 'Assets', href: '/dashboard/assets', icon: ImageIcon },
+        { name: 'Brand Kit', href: '/dashboard/brand-kit', icon: CheckCircleIcon },
+        { name: 'Billing & Credits', href: '/dashboard/billing', icon: CreditCardIcon },
+        { name: 'Settings', href: '/dashboard/settings', icon: SettingsIcon },
     ];
 
     return (
@@ -27,7 +32,10 @@ export default function Sidebar() {
                     <Link
                         key={item.name}
                         href={item.href}
-                        className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition text-sm font-medium ${item.name === 'Dashboard' ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
+                        className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition text-sm font-medium ${pathname === item.href
+                                ? 'bg-white/10 text-white'
+                                : 'text-gray-400 hover:text-white hover:bg-white/5'
+                            }`}
                     >
                         <item.icon className="size-4.5" />
                         {item.name}

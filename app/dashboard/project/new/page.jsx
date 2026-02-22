@@ -21,16 +21,80 @@ export default function NewProjectPage() {
     const [environmentImage, setEnvironmentImage] = useState(null);
     const [aspectRatio, setAspectRatio] = useState(1);
 
+    // Form State
+    const [projectName, setProjectName] = useState('');
+    const [productName, setProductName] = useState('');
+    const [prompt, setPrompt] = useState('');
+    const [generatedUrl, setGeneratedUrl] = useState('');
+    const [generationError, setGenerationError] = useState('');
+    const [generationStatus, setGenerationStatus] = useState('Initializing...');
+
     const nextStep = () => setCurrentStep(prev => Math.min(prev + 1, steps.length));
     const prevStep = () => setCurrentStep(prev => Math.max(prev - 1, 1));
 
-    const handleGenerate = () => {
+    const uploadToGCS = async (file) => {
+        const response = await fetch('/api/upload', {
+            method: 'POST',
+            body: JSON.stringify({ fileName: file.name, fileType: file.type })
+        });
+        if (!response.ok) throw new Error('Failed to get signed URL');
+
+        const { uploadUrl, publicUrl } = await response.json();
+
+        const uploadRes = await fetch(uploadUrl, {
+            method: 'PUT',
+            headers: { 'Content-Type': file.type },
+            body: file
+        });
+
+        if (!uploadRes.ok) throw new Error('Failed to upload file to GCS');
+        return publicUrl;
+    };
+
+    const handleGenerate = async () => {
+        if (!productImage || !environmentImage || !projectName) {
+            alert("Please provide a Project Name and BOTH Uploaded Images before proceeding.");
+            return;
+        }
+
         setIsGenerating(true);
-        // Simulate generation time
-        setTimeout(() => {
-            setIsGenerating(false);
+        setGenerationError('');
+        setGenerationStatus('Uploading assets to secure cloud storage...');
+
+        try {
+            const productUrl = await uploadToGCS(productImage);
+            const environmentUrl = await uploadToGCS(environmentImage);
+
+            setGenerationStatus('Rendering AI Advertisement (This takes 15-30s)...');
+
+            const genRes = await fetch('/api/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    projectName,
+                    productName,
+                    productImageUrl: productUrl,
+                    environmentImageUrl: environmentUrl,
+                    prompt,
+                    aspectRatio
+                })
+            });
+
+            if (!genRes.ok) {
+                const errorText = await genRes.text();
+                throw new Error(errorText);
+            }
+
+            const data = await genRes.json();
+
+            setGeneratedUrl(data.project.generatedImage);
             setImageGenerated(true);
-        }, 3000);
+        } catch (error) {
+            console.error(error);
+            setGenerationError(error.message || "Failed to generate image.");
+        } finally {
+            setIsGenerating(false);
+        }
     };
 
     return (
@@ -73,11 +137,11 @@ export default function NewProjectPage() {
                             <div className="space-y-4">
                                 <div>
                                     <label className="block text-sm font-medium text-gray-300 mb-1.5">Project Name <span className="text-pink-500">*</span></label>
-                                    <input type="text" placeholder="e.g. Summer Sneakers Campaign" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-pink-500 transition" />
+                                    <input type="text" value={projectName} onChange={(e) => setProjectName(e.target.value)} placeholder="e.g. Summer Sneakers Campaign" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-pink-500 transition" />
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium text-gray-300 mb-1.5">Product Name</label>
-                                    <input type="text" placeholder="e.g. AirMax Pro 2" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-pink-500 transition" />
+                                    <input type="text" value={productName} onChange={(e) => setProductName(e.target.value)} placeholder="e.g. AirMax Pro 2" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-pink-500 transition" />
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium text-gray-300 mb-1.5">Campaign Goal</label>
@@ -166,7 +230,7 @@ export default function NewProjectPage() {
 
                             <div className="space-y-4">
                                 <label className="block text-sm font-medium text-gray-300">Custom Prompt Instructions (Optional)</label>
-                                <textarea rows="3" placeholder="e.g. Make it look like a sunny day at the beach with neon accents..." className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-pink-500 transition resize-none"></textarea>
+                                <textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} rows="3" placeholder="e.g. Make it look like a sunny day at the beach with neon accents..." className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-pink-500 transition resize-none"></textarea>
                             </div>
                         </motion.div>
                     )}
@@ -187,6 +251,9 @@ export default function NewProjectPage() {
                                     <button onClick={handleGenerate} className="px-8 py-4 rounded-full bg-white text-black font-semibold text-lg hover:bg-gray-200 transition active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.2)]">
                                         Generate Ad Image
                                     </button>
+                                    {generationError && (
+                                        <p className="text-red-400 mt-4 text-sm bg-red-500/10 border border-red-500/20 p-3 rounded-xl">{generationError}</p>
+                                    )}
                                 </div>
                             ) : isGenerating ? (
                                 <div className="text-center space-y-8 w-full max-w-md">
@@ -196,8 +263,8 @@ export default function NewProjectPage() {
                                         <ImageIcon className="absolute inset-0 m-auto size-10 text-white opacity-50 animate-pulse" />
                                     </div>
                                     <div>
-                                        <h2 className="text-xl font-bold mb-2">Analyzing and Rendering...</h2>
-                                        <p className="text-sm text-gray-400">Blending product lighting with model environment constraint matching. This usually takes 10-15 seconds.</p>
+                                        <h2 className="text-xl font-bold mb-2">{generationStatus}</h2>
+                                        <p className="text-sm text-gray-400">Blending product lighting with model environment constraint matching.</p>
                                     </div>
                                     <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden">
                                         <motion.div initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 3, ease: "linear" }} className="h-full bg-gradient-to-r from-purple-500 to-pink-500"></motion.div>
@@ -213,7 +280,7 @@ export default function NewProjectPage() {
                                                     <CheckIcon className="size-3 text-green-400" /> Success
                                                 </span>
                                             </div>
-                                            <img src="https://picsum.photos/seed/adgen1/400/800" alt="Generated Ad" className="w-full h-full object-cover" />
+                                            <img src={generatedUrl || "https://picsum.photos/seed/adgen1/400/800"} alt="Generated Ad" className="w-full h-full object-cover" />
                                         </div>
 
                                         <div className="flex-1 flex flex-col justify-center space-y-6">

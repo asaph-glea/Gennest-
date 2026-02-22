@@ -7,24 +7,32 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Plan {
+  FREE
+  PRO
+  PREMIUM
+}
+
 model User {
-  id        String   @id
-  email     String
-  name      String
-  image     String
-  credits   Int      @default(20)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id               String   @id
+  email            String
+  name             String
+  image            String
+  credits          Int      @default(20)
+  plan             Plan     @default(FREE)
+  stripeCustomerId String?  @unique
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
   // Relations
-  projects     Project[]
+  projects Project[]
 }
 
 model Project {
   id                 String   @id @default(uuid())
   name               String
   userId             String
-  productName        String   
+  productName        String
   productDescription String   @default("")
   userPrompt         String   @default("")
   aspectRatio        String   @default("9:16")
@@ -34,6 +42,7 @@ model Project {
   generatedVideo     String   @default("")
   isGenerating       Boolean  @default(false)
   isPublished        Boolean  @default(false)
+  isPublic           Boolean  @default(false)
   error              String   @default("")
 
   createdAt DateTime @default(now())

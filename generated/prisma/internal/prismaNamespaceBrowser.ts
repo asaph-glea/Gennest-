@@ -77,6 +77,8 @@ export const UserScalarFieldEnum = {
   name: 'name',
   image: 'image',
   credits: 'credits',
+  plan: 'plan',
+  stripeCustomerId: 'stripeCustomerId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -98,6 +100,7 @@ export const ProjectScalarFieldEnum = {
   generatedVideo: 'generatedVideo',
   isGenerating: 'isGenerating',
   isPublished: 'isPublished',
+  isPublic: 'isPublic',
   error: 'error',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -120,4 +123,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
